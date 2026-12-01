@@ -15,7 +15,7 @@ import { DEFAULT_CATEGORIES } from './lib/categories'
 import { SEED_VERSION } from './lib/seed'
 import { localStorageAdapter, newExpense } from './lib/storage'
 import type { Category, Expense, ParsedRow, Store, View } from './lib/types'
-import { formatMoney, monthKey, sum, todayISO, uid } from './lib/utils'
+import { formatMoney, monthKey, monthLabel, sum, todayISO, uid } from './lib/utils'
 import AddExpensePage from './pages/AddExpensePage'
 import Analytics from './pages/Analytics'
 import Dashboard from './pages/Dashboard'
@@ -38,6 +38,8 @@ export default function App() {
   const [store, setStore] = useState<Store>(() => localStorageAdapter.load())
   const [view, setView] = useState<View>('dashboard')
   const [toast, setToast] = useState('')
+  // Month selected in the Dashboard filter; the header chip follows it while on Dashboard.
+  const [dashboardMonth, setDashboardMonth] = useState<string | null>(null)
 
   useEffect(() => {
     localStorageAdapter.save(store)
@@ -50,7 +52,10 @@ export default function App() {
   }, [toast])
 
   const { expenses, categories, currency } = store
-  const thisMonthTotal = sum(expenses.filter((e) => monthKey(e.date) === monthKey(todayISO())))
+  // Header chip: follows the Dashboard month filter while on Dashboard,
+  // otherwise shows the current calendar month.
+  const headerMonthKey = view === 'dashboard' && dashboardMonth ? dashboardMonth : monthKey(todayISO())
+  const headerTotal = sum(expenses.filter((e) => monthKey(e.date) === headerMonthKey))
 
   function addDrafts(drafts: ExpenseDraft[], transactionId = uid()) {
     const now = new Date().toISOString()
@@ -132,8 +137,8 @@ export default function App() {
             </span>
           </button>
           <div className="hidden text-right sm:block">
-            <p className="text-[11px] uppercase tracking-wide text-slate-500">This month</p>
-            <p className="text-base font-bold text-green-700">{formatMoney(thisMonthTotal, currency)}</p>
+            <p className="text-[11px] uppercase tracking-wide text-slate-500">{monthLabel(headerMonthKey)}</p>
+            <p className="text-base font-bold text-green-700">{formatMoney(headerTotal, currency)}</p>
           </div>
           <button
             type="button"
@@ -162,7 +167,7 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-28 pt-4 sm:pt-6 lg:pb-10">
-        {view === 'dashboard' && <Dashboard expenses={expenses} categories={categories} currency={currency} />}
+        {view === 'dashboard' && <Dashboard expenses={expenses} categories={categories} currency={currency} onMonthChange={setDashboardMonth} onSave={addDrafts} onSaved={setToast} />}
         {view === 'add' && <AddExpensePage categories={categories} onSave={addDrafts} onSaved={setToast} />}
         {view === 'history' && (
           <History expenses={expenses} categories={categories} currency={currency} onUpdate={updateExpense} onDelete={deleteExpense} />

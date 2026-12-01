@@ -52,11 +52,22 @@ check('qty 1 dozen eggs', alt[3].quantity === 1 && alt[3].description === 'Eggs'
 check('qty 2 milk packs', alt[4].quantity === 2 && alt[4].description === 'Milk Packs', JSON.stringify(alt[4]))
 
 check('categorize milk->grocery', suggestCategory('Milk') === 'grocery')
-check('categorize petrol->travelling', suggestCategory('Petrol') === 'travelling')
+check('categorize petrol->transport', suggestCategory('Petrol') === 'transport')
+check('categorize taxi->transport', suggestCategory('Taxi to market') === 'transport')
+check('categorize train->travelling', suggestCategory('Train ticket') === 'travelling')
 check('categorize KFC->food', suggestCategory('KFC') === 'food')
 check('categorize school fee->education', suggestCategory('School fee') === 'education')
+check('categorize netflix->subscriptions', suggestCategory('Netflix') === 'subscriptions')
+check('categorize gift->gifts', suggestCategory('Gift for friend') === 'gifts')
+check('categorize birthday gift stays family', suggestCategory('Ahmad Birthday Cake + Gifts') === 'family')
+check('categorize client->business', suggestCategory('Client meeting lunch') === 'business')
 check('categorize unknown->null', suggestCategory('Xyzabc random') === null)
-check('12 default categories', DEFAULT_CATEGORIES.length === 12)
+check('16 default categories', DEFAULT_CATEGORIES.length === 16, `got ${DEFAULT_CATEGORIES.length}`)
+check('category ids stable for seed', ['grocery', 'utilities', 'food', 'healthcare', 'travelling'].every((id) => DEFAULT_CATEGORIES.some((c) => c.id === id)))
+check('category colours unique', new Set(DEFAULT_CATEGORIES.map((c) => c.color)).size === DEFAULT_CATEGORIES.length)
+check('sheet category labels', ['Bills', 'Subscriptions', 'Groceries', 'Food & Drink', 'Health & Wellbeing', 'Travel', 'Transport', 'Business', 'Gifts'].every((n) => DEFAULT_CATEGORIES.some((c) => c.name === n)))
+// Seed category totals must be unchanged by the label/colour rename (ids stable).
+check('seed education total still 162650', seed.filter((e) => e.categoryId === 'education').reduce((s, e) => s + e.amount, 0) === 162650)
 
 const bad = parseExpenseText('just some words\n\n= 500')
 check(

@@ -1,10 +1,14 @@
 import {
+  Briefcase,
+  Bus,
   Car,
   Film,
+  Gift,
   GraduationCap,
   HeartPulse,
   Home,
   Package,
+  Repeat,
   ShoppingBag,
   ShoppingCart,
   Sparkles,
@@ -27,6 +31,10 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   film: Film,
   sparkles: Sparkles,
   package: Package,
+  repeat: Repeat,
+  bus: Bus,
+  briefcase: Briefcase,
+  gift: Gift,
 }
 
 export function iconFor(key: string): LucideIcon {
