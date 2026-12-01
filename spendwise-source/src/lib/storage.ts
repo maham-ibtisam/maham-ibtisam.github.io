@@ -33,6 +33,38 @@ export function mergeMissingSeedExpenses(expenses: Expense[]): Expense[] {
   return missing.length ? [...missing, ...expenses] : expenses
 }
 
+/** Pre-redesign (Dec 2026) default labels/colours. Stored copies still
+ * carry these; migrate them to the new sheet-style defaults on load.
+ * Only a category that still has BOTH its old name and old colour is
+ * migrated, so a name or colour the user changed herself in Settings is
+ * never overwritten. */
+const LEGACY_DEFAULTS: Record<string, { name: string; color: string }> = {
+  grocery: { name: 'Grocery', color: '#16a34a' },
+  travelling: { name: 'Travelling', color: '#0284c7' },
+  household: { name: 'Household', color: '#7c3aed' },
+  utilities: { name: 'Utilities & Bills', color: '#ea580c' },
+  food: { name: 'Food & Dining', color: '#dc2626' },
+  family: { name: 'Family & Kids', color: '#db2777' },
+  shopping: { name: 'Shopping', color: '#0891b2' },
+  healthcare: { name: 'Healthcare', color: '#e11d48' },
+  education: { name: 'Education', color: '#4f46e5' },
+  entertainment: { name: 'Entertainment', color: '#9333ea' },
+  personal: { name: 'Personal Care', color: '#0d9488' },
+  other: { name: 'Other', color: '#64748b' },
+}
+
+export function migrateStoredCategories(categories: Category[]): Category[] {
+  return categories.map((c) => {
+    const legacy = LEGACY_DEFAULTS[c.id]
+    const current = DEFAULT_CATEGORIES.find((d) => d.id === c.id)
+    if (!legacy || !current) return c
+    if (c.name === legacy.name && c.color === legacy.color) {
+      return { ...c, name: current.name, color: current.color, icon: current.icon }
+    }
+    return c
+  })
+}
+
 function isValidStore(v: unknown): v is Store {
   if (!v || typeof v !== 'object') return false
   const s = v as Partial<Store>
@@ -51,19 +83,20 @@ export const localStorageAdapter: StorageAdapter = {
       }
       const parsed: unknown = JSON.parse(raw)
       if (!isValidStore(parsed)) return defaultStore()
-      // Merge in any new default categories added in later versions.
+      // Merge in any new default categories added in later versions, and
+      // migrate stored defaults to their new sheet-style names/colours.
       const known = new Set(parsed.categories.map((c) => c.id))
-      const categories: Category[] = [
+      const categories: Category[] = migrateStoredCategories([
         ...parsed.categories,
         ...DEFAULT_CATEGORIES.filter((c) => !known.has(c.id)),
-      ]
+      ])
       // Merge in seed expenses added in a later seed version (e.g. November
       // was added after a user first opened the October-only app).
       const storedVersion = typeof parsed.version === 'number' ? parsed.version : 1
       const expenses =
         storedVersion < SEED_VERSION ? mergeMissingSeedExpenses(parsed.expenses) : parsed.expenses
       const store: Store = { ...parsed, expenses, categories, currency: parsed.currency || 'PKR', version: SEED_VERSION }
-      if (expenses !== parsed.expenses) {
+      if (expenses !== parsed.expenses || JSON.stringify(categories) !== JSON.stringify(parsed.categories)) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store))
       }
       return store

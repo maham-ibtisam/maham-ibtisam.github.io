@@ -1,5 +1,5 @@
 import { buildSeedExpenses } from '../src/lib/seed.ts'
-import { mergeMissingSeedExpenses } from '../src/lib/storage.ts'
+import { mergeMissingSeedExpenses, migrateStoredCategories } from '../src/lib/storage.ts'
 import { parseExpenseText } from '../src/lib/parse.ts'
 import { suggestCategory } from '../src/lib/categorize.ts'
 import { monthStats } from '../src/lib/analytics.ts'
@@ -28,6 +28,17 @@ const merged = mergeMissingSeedExpenses(octOnly)
 check('migration adds Nov to Oct-only copy', merged.length === 101, `got ${merged.length}`)
 check('migration Nov total', monthStats(merged, '2026-11').total === 183004)
 check('migration is idempotent', mergeMissingSeedExpenses(merged).length === 101)
+// Category migration: a stored pre-redesign copy gets sheet names/colours;
+// a category the user renamed herself is left alone.
+const legacyCats = [
+  { id: 'grocery', name: 'Grocery', icon: 'shopping-cart', color: '#16a34a', isDefault: true },
+  { id: 'utilities', name: 'Utilities & Bills', icon: 'zap', color: '#ea580c', isDefault: true },
+  { id: 'food', name: 'Mera Khana', icon: 'utensils', color: '#dc2626', isDefault: true },
+]
+const migratedCats = migrateStoredCategories(legacyCats)
+check('category migration renames Groceries', migratedCats[0].name === 'Groceries' && migratedCats[0].color === '#7fb8a8', JSON.stringify(migratedCats[0]))
+check('category migration renames Bills', migratedCats[1].name === 'Bills' && migratedCats[1].color === '#f28b82', JSON.stringify(migratedCats[1]))
+check('category migration keeps user-renamed category', migratedCats[2].name === 'Mera Khana', JSON.stringify(migratedCats[2]))
 
 const parsed = parseExpenseText(`Rainbow grocery = 9500
 Buns = 450
