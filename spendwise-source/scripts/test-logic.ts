@@ -1,4 +1,5 @@
 import { buildSeedExpenses } from '../src/lib/seed.ts'
+import { applyBackup, parseBackup, type BackupData } from '../src/lib/backup.ts'
 import { mergeMissingSeedExpenses, migrateStoredCategories } from '../src/lib/storage.ts'
 import { parseExpenseText } from '../src/lib/parse.ts'
 import { suggestCategory } from '../src/lib/categorize.ts'
@@ -86,6 +87,26 @@ check(
   bad.length === 1 && bad[0].amount === null && bad[0].description === 'just some words',
   `got ${JSON.stringify(bad)}`,
 )
+
+// Backup / transfer between laptops: parse a full store, merge without
+// duplicating, replace wholesale. Invalid files must not invent data.
+const seedExpenses = buildSeedExpenses()
+const backupText = JSON.stringify({
+  version: 2,
+  expenses: seedExpenses,
+  categories: [{ id: 'grocery', name: 'Groceries', icon: 'shopping-cart', color: '#7fb8a8', isDefault: true }],
+  currency: 'PKR',
+})
+const parsedBackup = parseBackup(backupText)
+check('backup parses full store', parsedBackup !== null && parsedBackup.expenses.length === 101 && parsedBackup.categories.length === 1, `got ${parsedBackup?.expenses.length}`)
+check('backup rejects garbage', parseBackup('not json') === null)
+check('backup rejects no valid expenses', parseBackup(JSON.stringify({ expenses: [{ description: 'x' }] })) === null)
+const backupStore = { version: 2, expenses: seedExpenses.slice(0, 60), categories: [], currency: 'PKR' }
+const mergedStore = applyBackup(backupStore, parsedBackup as BackupData, 'merge')
+check('backup merge adds only missing', mergedStore.expenses.length === 101, `got ${mergedStore.expenses.length}`)
+check('backup merge keeps existing first', mergedStore.expenses[0].id === seedExpenses[0].id)
+const replacedStore = applyBackup(backupStore, parsedBackup as BackupData, 'replace')
+check('backup replace uses file data', replacedStore.expenses.length === 101 && replacedStore.categories.length === 1 && replacedStore.currency === 'PKR')
 
 if (failures) {
   console.error(`${failures} FAILURES`)

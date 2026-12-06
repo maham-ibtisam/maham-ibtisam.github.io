@@ -14,10 +14,12 @@ import {
   YAxis,
 } from 'recharts'
 import { suggestCategory } from '../lib/categorize'
+import DataTransfer from '../components/DataTransfer'
 import type { ExpenseDraft } from '../components/ExpenseForm'
 import { categoryTotals, dailyTotals, monthStats, monthlyTrend } from '../lib/analytics'
+import type { BackupData } from '../lib/backup'
 import { DEFAULT_CATEGORIES, categoryById } from '../lib/categories'
-import type { Category, Expense } from '../lib/types'
+import type { Category, Expense, Store } from '../lib/types'
 import { formatMoney, monthKey, monthLabel, prevMonthKey, sum, todayISO } from '../lib/utils'
 import { Card, CategoryChip, EmptyState, PrimaryButton, StatCard, inputCls, labelCls } from '../components/ui'
 
@@ -149,19 +151,23 @@ function QuickAdd({
 }
 
 export default function Dashboard({
+  store,
   expenses,
   categories,
   currency,
   onMonthChange,
   onSave,
   onSaved,
+  onRestore,
 }: {
+  store: Store
   expenses: Expense[]
   categories: Category[]
   currency: string
   onMonthChange?: (month: string) => void
   onSave?: (drafts: ExpenseDraft[]) => void
   onSaved?: (msg: string) => void
+  onRestore?: (incoming: BackupData, mode: 'merge' | 'replace') => void
 }) {
   const availableMonths = useMemo(() => {
     const keys = [...new Set(expenses.map((e) => monthKey(e.date)))].sort().reverse()
@@ -243,6 +249,7 @@ export default function Dashboard({
     return (
       <div className="space-y-4">
         {onSave && onSaved && <QuickAdd categories={orderedCategories} onSave={onSave} onSaved={onSaved} />}
+        {onRestore && onSaved && <DataTransfer store={store} onRestore={onRestore} onSaved={onSaved} />}
         <EmptyState title="No expenses yet" body="Add your first expense — it takes a few seconds — and the dashboard will fill in automatically." />
       </div>
     )
@@ -274,6 +281,8 @@ export default function Dashboard({
       </div>
 
       {onSave && onSaved && <QuickAdd categories={orderedCategories} onSave={onSave} onSaved={onSaved} />}
+
+      {onRestore && onSaved && <DataTransfer store={store} onRestore={onRestore} onSaved={onSaved} />}
 
       {/* Sheet-style Monthly Overview */}
       <Card>

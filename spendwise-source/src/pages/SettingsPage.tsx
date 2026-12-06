@@ -1,10 +1,10 @@
 import { Pencil, Trash2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Card, GhostButton, PrimaryButton, inputCls } from '../components/ui'
+import { exportBackup, exportCsvFile, parseBackup, type BackupData } from '../lib/backup'
 import { CATEGORY_COLORS } from '../lib/categories'
 import { ICON_OPTIONS, iconFor } from '../lib/categoryIcons'
-import type { Category, Expense, Store } from '../lib/types'
-import { downloadFile, expensesToCsv } from '../lib/utils'
+import type { Category, Store } from '../lib/types'
 
 export default function SettingsPage({
   store,
@@ -21,7 +21,7 @@ export default function SettingsPage({
   onAddCategory: (c: Category) => void
   onUpdateCategory: (id: string, patch: Partial<Category>) => void
   onDeleteCategory: (id: string) => void
-  onRestore: (incoming: Expense[], mode: 'merge' | 'replace') => void
+  onRestore: (incoming: BackupData, mode: 'merge' | 'replace') => void
   onClearAll: () => void
   onSaved: (message: string) => void
 }) {
@@ -30,41 +30,27 @@ export default function SettingsPage({
   const [newColor, setNewColor] = useState(CATEGORY_COLORS[0])
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editName, setEditName] = useState('')
-  const [pendingRestore, setPendingRestore] = useState<Expense[] | null>(null)
+  const [pendingRestore, setPendingRestore] = useState<BackupData | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
   function exportCsv() {
-    downloadFile(
-      'spendwise-expenses.csv',
-      expensesToCsv(store.expenses, (id) => store.categories.find((c) => c.id === id)?.name ?? id),
-      'text/csv',
-    )
+    exportCsvFile(store)
     onSaved('CSV export downloaded.')
   }
 
   function exportJson() {
-    downloadFile('spendwise-backup.json', JSON.stringify(store, null, 2), 'application/json')
+    exportBackup(store)
     onSaved('JSON backup downloaded — keep it safe, it restores everything.')
   }
 
   async function onBackupFile(file: File | undefined) {
     if (!file) return
-    try {
-      const parsed: unknown = JSON.parse(await file.text())
-      const expenses: Expense[] = Array.isArray(parsed)
-        ? (parsed as Expense[])
-        : Array.isArray((parsed as { expenses?: unknown }).expenses)
-          ? ((parsed as { expenses: Expense[] }).expenses)
-          : []
-      const valid = expenses.filter((e) => e && typeof e.description === 'string' && typeof e.amount === 'number' && e.amount > 0 && typeof e.date === 'string')
-      if (!valid.length) {
-        onSaved('That file has no valid expenses to restore.')
-        return
-      }
-      setPendingRestore(valid)
-    } catch {
+    const backup = parseBackup(await file.text())
+    if (!backup) {
       onSaved('Could not read that backup file — is it a SpendWise JSON backup?')
+      return
     }
+    setPendingRestore(backup)
   }
 
   return (
@@ -170,11 +156,12 @@ export default function SettingsPage({
         {pendingRestore && (
           <div className="mt-3 rounded-xl bg-amber-50 p-3">
             <p className="text-sm font-medium text-amber-800">
-              Backup has {pendingRestore.length} valid expenses. Existing data is <strong>not</strong> overwritten silently — choose:
+              Backup has {pendingRestore.expenses.length} valid expenses
+              {pendingRestore.categories.length ? ` and ${pendingRestore.categories.length} categories` : ''}. Existing data is <strong>not</strong> overwritten silently — choose:
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               <PrimaryButton
-                onClick={() => { onRestore(pendingRestore, 'merge'); onSaved(`Merged ${pendingRestore.length} expenses from backup (duplicates by id skipped).`); setPendingRestore(null) }}
+                onClick={() => { onRestore(pendingRestore, 'merge'); onSaved(`Merged ${pendingRestore.expenses.length} expenses from backup (duplicates by id skipped).`); setPendingRestore(null) }}
               >
                 Merge — keep existing
               </PrimaryButton>
@@ -182,7 +169,7 @@ export default function SettingsPage({
                 onClick={() => {
                   if (window.confirm('Replace ALL current expenses with the backup? This cannot be undone.')) {
                     onRestore(pendingRestore, 'replace')
-                    onSaved(`Restored ${pendingRestore.length} expenses from backup (replaced current data).`)
+                    onSaved(`Restored ${pendingRestore.expenses.length} expenses from backup (replaced current data).`)
                     setPendingRestore(null)
                   }
                 }}

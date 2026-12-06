@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { ExpenseDraft } from './components/ExpenseForm'
+import { applyBackup, type BackupData } from './lib/backup'
 import { DEFAULT_CATEGORIES } from './lib/categories'
 import { SEED_VERSION } from './lib/seed'
 import { localStorageAdapter, newExpense } from './lib/storage'
@@ -101,12 +102,8 @@ export default function App() {
     setToast('Expense deleted.')
   }
 
-  function restore(incoming: Expense[], mode: 'merge' | 'replace') {
-    setStore((s) => {
-      if (mode === 'replace') return { ...s, expenses: incoming }
-      const known = new Set(s.expenses.map((e) => e.id))
-      return { ...s, expenses: [...s.expenses, ...incoming.filter((e) => !known.has(e.id))] }
-    })
+  function restore(incoming: BackupData, mode: 'merge' | 'replace') {
+    setStore((s) => applyBackup(s, incoming, mode))
   }
 
   function clearAll() {
@@ -167,7 +164,7 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-28 pt-4 sm:pt-6 lg:pb-10">
-        {view === 'dashboard' && <Dashboard expenses={expenses} categories={categories} currency={currency} onMonthChange={setDashboardMonth} onSave={addDrafts} onSaved={setToast} />}
+        {view === 'dashboard' && <Dashboard store={store} expenses={expenses} categories={categories} currency={currency} onMonthChange={setDashboardMonth} onSave={addDrafts} onSaved={setToast} onRestore={restore} />}
         {view === 'add' && <AddExpensePage categories={categories} onSave={addDrafts} onSaved={setToast} />}
         {view === 'history' && (
           <History expenses={expenses} categories={categories} currency={currency} onUpdate={updateExpense} onDelete={deleteExpense} />
