@@ -9,10 +9,20 @@ import {
   Wallet,
   X,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ExpenseDraft } from './components/ExpenseForm'
 import { applyBackup, type BackupData } from './lib/backup'
 import { DEFAULT_CATEGORIES } from './lib/categories'
+import {
+  cloudEnabled,
+  getSession,
+  mergeStores,
+  onAuthChange,
+  pullStore,
+  pushStore,
+  type SyncStatus,
+  type User,
+} from './lib/cloud'
 import { SEED_VERSION } from './lib/seed'
 import { localStorageAdapter, newExpense } from './lib/storage'
 import type { Category, Expense, ParsedRow, Store, View } from './lib/types'
@@ -41,6 +51,90 @@ export default function App() {
   const [toast, setToast] = useState('')
   // Month selected in the Dashboard filter; the header chip follows it while on Dashboard.
   const [dashboardMonth, setDashboardMonth] = useState<string | null>(null)
+
+  // --- Cloud sync (Supabase). localStorage stays the offline cache; the
+  // cloud only ever merges, never deletes local data. When the cloud is
+  // not configured, user stays null and everything works local-only.
+  const [user, setUser] = useState<User | null>(null)
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('local-only')
+  const [syncReady, setSyncReady] = useState(false)
+  const storeRef = useRef(store)
+  const lastInitialSyncUser = useRef<string | null>(null)
+  const initialSyncRunning = useRef(false)
+
+  useEffect(() => {
+    storeRef.current = store
+  }, [store])
+
+  async function handleSignedIn(u: User) {
+    if (lastInitialSyncUser.current === u.id) return
+    lastInitialSyncUser.current = u.id
+    setUser((prev) => (prev?.id === u.id ? prev : u))
+    if (initialSyncRunning.current) return
+    initialSyncRunning.current = true
+    setSyncReady(false)
+    setSyncStatus('syncing')
+    const { store: remote, ok } = await pullStore(u.id)
+    if (!ok) {
+      // Network / cloud error: keep working locally, do not lose anything.
+      setSyncStatus('offline')
+    } else if (!remote) {
+      // First login: nothing in the cloud yet — upload this device's data.
+      const pushed = await pushStore(u.id, storeRef.current)
+      setSyncStatus(pushed.ok ? 'synced' : 'offline')
+      if (pushed.ok) setToast('Cloud sync on — data updated on all devices.')
+    } else {
+      const merged = mergeStores(storeRef.current, remote)
+      setStore(merged)
+      storeRef.current = merged
+      const pushed = await pushStore(u.id, merged)
+      setSyncStatus(pushed.ok ? 'synced' : 'offline')
+      setToast('Cloud sync on — data updated on all devices.')
+    }
+    setSyncReady(true)
+    initialSyncRunning.current = false
+  }
+
+  function handleSignedOut() {
+    setUser(null)
+    setSyncReady(false)
+    setSyncStatus('local-only')
+    lastInitialSyncUser.current = null
+  }
+
+  // Pick up an existing session on load and follow sign-in / sign-out.
+  useEffect(() => {
+    if (!cloudEnabled) return
+    let cancelled = false
+    void getSession().then((session) => {
+      if (!cancelled && session?.user) void handleSignedIn(session.user)
+    })
+    const unsubscribe = onAuthChange((session) => {
+      if (session?.user) void handleSignedIn(session.user)
+      else handleSignedOut()
+    })
+    return () => {
+      cancelled = true
+      unsubscribe?.()
+    }
+    // handleSignedIn/handleSignedOut are stable enough for this listener;
+    // re-subscribing on every render would drop the session listener.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Debounced push: ~2s after the last local change, upload the store.
+  // Only while signed in and after the first pull/merge has finished, so
+  // a pre-merge local copy can never overwrite the cloud.
+  useEffect(() => {
+    if (!cloudEnabled || !user || !syncReady) return
+    setSyncStatus('syncing')
+    const t = setTimeout(() => {
+      void pushStore(user.id, storeRef.current).then(({ ok }) =>
+        setSyncStatus(ok ? 'synced' : 'offline'),
+      )
+    }, 2000)
+    return () => clearTimeout(t)
+  }, [store, user, syncReady])
 
   useEffect(() => {
     localStorageAdapter.save(store)
@@ -164,7 +258,22 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-28 pt-4 sm:pt-6 lg:pb-10">
-        {view === 'dashboard' && <Dashboard store={store} expenses={expenses} categories={categories} currency={currency} onMonthChange={setDashboardMonth} onSave={addDrafts} onSaved={setToast} onRestore={restore} />}
+        {view === 'dashboard' && (
+          <Dashboard
+            store={store}
+            expenses={expenses}
+            categories={categories}
+            currency={currency}
+            onMonthChange={setDashboardMonth}
+            onSave={addDrafts}
+            onSaved={setToast}
+            onRestore={restore}
+            userEmail={user?.email ?? null}
+            syncStatus={syncStatus}
+            onSignedIn={() => {}}
+            onSignedOut={handleSignedOut}
+          />
+        )}
         {view === 'add' && <AddExpensePage categories={categories} onSave={addDrafts} onSaved={setToast} />}
         {view === 'history' && (
           <History expenses={expenses} categories={categories} currency={currency} onUpdate={updateExpense} onDelete={deleteExpense} />
@@ -187,7 +296,10 @@ export default function App() {
           />
         )}
         <p className="mt-8 text-center text-xs text-slate-400">
-          Data is stored only in this browser (localStorage). Export a JSON backup regularly. OCR runs locally with free Tesseract.js — no API key, no uploads.
+          {cloudEnabled
+            ? 'Login karein to data cloud mein sync hota hai — warna data sirf is browser (localStorage) mein save hota hai. Export a JSON backup regularly.'
+            : 'Data is stored only in this browser (localStorage). Export a JSON backup regularly.'}{' '}
+          OCR runs locally with free Tesseract.js — no API key, no uploads.
         </p>
       </main>
 

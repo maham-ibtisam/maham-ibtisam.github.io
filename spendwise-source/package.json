@@ -13,6 +13,7 @@
     "test": "tsx scripts/test-logic.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.82.0",
     "react": "^19.3.1",

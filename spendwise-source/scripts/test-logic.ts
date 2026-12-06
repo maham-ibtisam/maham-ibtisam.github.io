@@ -1,5 +1,6 @@
 import { buildSeedExpenses } from '../src/lib/seed.ts'
 import { applyBackup, parseBackup, type BackupData } from '../src/lib/backup.ts'
+import { cloudEnabled, mergeStores } from '../src/lib/cloud.ts'
 import { mergeMissingSeedExpenses, migrateStoredCategories } from '../src/lib/storage.ts'
 import { parseExpenseText } from '../src/lib/parse.ts'
 import { suggestCategory } from '../src/lib/categorize.ts'
@@ -107,6 +108,50 @@ check('backup merge adds only missing', mergedStore.expenses.length === 101, `go
 check('backup merge keeps existing first', mergedStore.expenses[0].id === seedExpenses[0].id)
 const replacedStore = applyBackup(backupStore, parsedBackup as BackupData, 'replace')
 check('backup replace uses file data', replacedStore.expenses.length === 101 && replacedStore.categories.length === 1 && replacedStore.currency === 'PKR')
+
+// Cloud sync merge: union by id, later updatedAt wins, ties keep local;
+// categories: local wins, missing remote ones are added; currency: remote
+// only when local is still the default PKR.
+check('cloud disabled without env vars', cloudEnabled === false)
+const baseExpense = {
+  id: 'e1',
+  description: 'Eggs',
+  amount: 280,
+  categoryId: 'grocery',
+  date: '2026-12-01',
+  transactionId: 'e1',
+  createdAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-01T10:00:00.000Z',
+}
+const localStore = {
+  version: 2,
+  expenses: [baseExpense, { ...baseExpense, id: 'e2', description: 'Milk', amount: 300, updatedAt: '2026-12-01T11:00:00.000Z' }],
+  categories: [{ id: 'grocery', name: 'Groceries', icon: 'shopping-cart', color: '#7fb8a8', isDefault: true }],
+  currency: 'PKR',
+}
+const remoteStore = {
+  version: 2,
+  expenses: [
+    { ...baseExpense, amount: 350, updatedAt: '2026-12-01T12:00:00.000Z' },
+    { ...baseExpense, id: 'e3', description: 'Chai', amount: 300, updatedAt: '2026-12-01T09:00:00.000Z' },
+    { ...baseExpense, id: 'e2', amount: 999, updatedAt: '2026-12-01T11:00:00.000Z' },
+  ],
+  categories: [
+    { id: 'grocery', name: 'GROCERY-REMOTE', icon: 'shopping-cart', color: '#000000', isDefault: true },
+    { id: 'food', name: 'Food & Drink', icon: 'utensils', color: '#a8d5a2', isDefault: true },
+  ],
+  currency: 'USD',
+}
+const cloudMerged = mergeStores(localStore, remoteStore)
+check('cloud merge unions expenses', cloudMerged.expenses.length === 3, `got ${cloudMerged.expenses.length}`)
+check('cloud merge later updatedAt wins', cloudMerged.expenses.find((e) => e.id === 'e1')?.amount === 350)
+check('cloud merge tie keeps local', cloudMerged.expenses.find((e) => e.id === 'e2')?.amount === 300)
+check('cloud merge adds remote-only expense', cloudMerged.expenses.some((e) => e.id === 'e3'))
+check('cloud merge local category wins', cloudMerged.categories.find((c) => c.id === 'grocery')?.name === 'Groceries')
+check('cloud merge adds missing remote category', cloudMerged.categories.some((c) => c.id === 'food'))
+check('cloud merge remote currency when local is PKR', cloudMerged.currency === 'USD')
+check('cloud merge keeps local currency when not PKR', mergeStores({ ...localStore, currency: 'AED' }, remoteStore).currency === 'AED')
+check('cloud merge empty remote keeps local', mergeStores(localStore, { version: 2, expenses: [], categories: [], currency: 'PKR' }).expenses.length === 2)
 
 if (failures) {
   console.error(`${failures} FAILURES`)

@@ -14,10 +14,12 @@ import {
   YAxis,
 } from 'recharts'
 import { suggestCategory } from '../lib/categorize'
+import AuthCard from '../components/AuthCard'
 import DataTransfer from '../components/DataTransfer'
 import type { ExpenseDraft } from '../components/ExpenseForm'
 import { categoryTotals, dailyTotals, monthStats, monthlyTrend } from '../lib/analytics'
 import type { BackupData } from '../lib/backup'
+import type { SyncStatus } from '../lib/cloud'
 import { DEFAULT_CATEGORIES, categoryById } from '../lib/categories'
 import type { Category, Expense, Store } from '../lib/types'
 import { formatMoney, monthKey, monthLabel, prevMonthKey, sum, todayISO } from '../lib/utils'
@@ -159,6 +161,10 @@ export default function Dashboard({
   onSave,
   onSaved,
   onRestore,
+  userEmail,
+  syncStatus,
+  onSignedIn,
+  onSignedOut,
 }: {
   store: Store
   expenses: Expense[]
@@ -168,6 +174,10 @@ export default function Dashboard({
   onSave?: (drafts: ExpenseDraft[]) => void
   onSaved?: (msg: string) => void
   onRestore?: (incoming: BackupData, mode: 'merge' | 'replace') => void
+  userEmail?: string | null
+  syncStatus?: SyncStatus
+  onSignedIn?: () => void
+  onSignedOut?: () => void
 }) {
   const availableMonths = useMemo(() => {
     const keys = [...new Set(expenses.map((e) => monthKey(e.date)))].sort().reverse()
@@ -245,9 +255,21 @@ export default function Dashboard({
     { name: 'This month', total: stats.total },
   ]
 
+  const authCard =
+    onSaved && onSignedIn && onSignedOut ? (
+      <AuthCard
+        userEmail={userEmail ?? null}
+        syncStatus={syncStatus ?? 'local-only'}
+        onSignedIn={onSignedIn}
+        onSignedOut={onSignedOut}
+        onSaved={onSaved}
+      />
+    ) : null
+
   if (expenses.length === 0) {
     return (
       <div className="space-y-4">
+        {authCard}
         {onSave && onSaved && <QuickAdd categories={orderedCategories} onSave={onSave} onSaved={onSaved} />}
         {onRestore && onSaved && <DataTransfer store={store} onRestore={onRestore} onSaved={onSaved} />}
         <EmptyState title="No expenses yet" body="Add your first expense — it takes a few seconds — and the dashboard will fill in automatically." />
@@ -257,6 +279,7 @@ export default function Dashboard({
 
   return (
     <div className="space-y-4">
+      {authCard}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-bold text-slate-900">Dashboard</h2>
         <select
