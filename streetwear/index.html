@@ -136,6 +136,10 @@ nav.main a:hover,nav.main a.active{border-color:#111}
 .add-btn{margin-top:auto;background:#111;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:11px;width:100%}
 .add-btn:hover{opacity:.85}
 
+/* The Desi Drop — heritage street */
+.heritage{background:#EDEAE2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 0 34px;margin-top:34px}
+.heritage-kicker{font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#8a6d3b;margin-bottom:6px}
+
 /* Shop the Look */
 .look-grid{display:grid;gap:18px}
 @media(min-width:900px){.look-grid{grid-template-columns:1.15fr .85fr;gap:28px}}
@@ -155,6 +159,13 @@ nav.main a:hover,nav.main a.active{border-color:#111}
 .breakdown div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .breakdown div.total{font-weight:800;font-size:16px;border-bottom:none}
 .look-side .btn{margin-top:16px}
+.look-foot{margin-top:auto;padding-top:18px}
+.look-why{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.look-why span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.look-why ul{list-style:none;margin-top:8px}
+.look-why li{font-size:13px;color:var(--muted);padding:3px 0 3px 18px;position:relative}
+.look-why li:before{content:"—";position:absolute;left:0;color:#111}
+.look-meta{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:12px;color:var(--muted);line-height:1.7}
 
 /* Editorial strip */
 .editorial{margin-top:44px;background:#111;color:#F6F6F4;padding:34px 0}
@@ -239,6 +250,7 @@ footer a:hover{color:#fff}
       <a href="#shop" data-filter="all">New In</a>
       <a href="#shop" data-filter="hoodies">Hoodies</a>
       <a href="#shop" data-filter="jackets">Jackets</a>
+      <a href="#heritage">Desi Drop</a>
       <a href="#lookbook">Lookbook</a>
     </nav>
     <a class="brand" href="#">Nova Street</a>
@@ -257,6 +269,7 @@ footer a:hover{color:#fff}
     <a href="#shop" data-filter="all">New In</a>
     <a href="#shop" data-filter="hoodies">Hoodies</a>
     <a href="#shop" data-filter="jackets">Jackets</a>
+    <a href="#heritage">Desi Drop</a>
     <a href="#lookbook">Lookbook</a>
   </div>
 </header>
@@ -284,7 +297,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="sec-head">
       <div><h2>The Clothing Rail</h2><p>Drag the rail or tap any garment to bring it into focus.</p></div>
-      <span class="range">Rs. 4,890 – Rs. 7,490</span>
+      <span class="range">Rs. 4,790 – Rs. 7,490</span>
     </div>
     <div class="rod"></div>
     <div class="rail-track" id="railTrack"></div>
@@ -311,6 +324,21 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- THE DESI DROP — HERITAGE STREET -->
+<section class="heritage" id="heritage">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="heritage-kicker">The Desi Drop — Heritage Street</p>
+        <h2>Rooted. Reworked. Street.</h2>
+        <p>Pakistani heritage streetwear — patchwork block-print denim, Ajrak bombers, sherpa collars &amp; khaddar. Same NOVA STREET prices, same easy exchange.</p>
+      </div>
+      <span class="range">Rs. 5,990 – Rs. 7,490</span>
+    </div>
+    <div class="grid" id="heritageGrid"></div>
+  </div>
+</section>
+
 <!-- SHOP THE LOOK -->
 <section class="sec" id="lookbook">
   <div class="wrap">
@@ -320,7 +348,7 @@ footer a:hover{color:#fff}
     <div class="look-grid">
       <div class="look-main">
         <div class="ph"><img id="lookImg" src="" alt="Featured look"></div>
-        <img class="flat" id="lookFlat" src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80&auto=format&fit=crop" alt="Flat-lay of the look">
+        <img class="flat" id="lookFlat" src="https://img.joomcdn.net/0cc034c6dc9573457126f503903cebb87c6430b8_original.jpeg" alt="Flat-lay of the look">
       </div>
       <div class="look-side">
         <div class="look-thumbs" id="lookThumbs"></div>
@@ -329,6 +357,17 @@ footer a:hover{color:#fff}
         <div class="breakdown" id="lookBreakdown"></div>
         <button class="btn" id="addLookBtn">Add Full Look</button>
         <button class="btn ghost" id="lookWaBtn" style="margin-top:10px">Order This Look on WhatsApp</button>
+        <div class="look-foot">
+          <div class="look-why">
+            <span>Why we love it</span>
+            <ul>
+              <li>Oversized drape that layers over anything</li>
+              <li>Heavyweight fleece, built for daily wear</li>
+              <li>One tap adds the full fit — no mix-and-match stress</li>
+            </ul>
+          </div>
+          <p class="look-meta">Free delivery over Rs. 10,000 &nbsp;•&nbsp; Cash on Delivery &nbsp;•&nbsp; 7-day easy exchange<br>Every piece available in S / M / L / XL</p>
+        </div>
       </div>
     </div>
   </div>
@@ -364,6 +403,7 @@ footer a:hover{color:#fff}
       <a href="#shop" data-filter="all">New In</a>
       <a href="#shop" data-filter="hoodies">Hoodies</a>
       <a href="#shop" data-filter="jackets">Jackets</a>
+      <a href="#heritage">Desi Drop — Heritage Street</a>
       <a href="#lookbook">Lookbook</a>
     </div>
     <div>
@@ -408,45 +448,53 @@ footer a:hover{color:#fff}
 <script>
 "use strict";
 /* ---------- Data ---------- */
-var U = function(id,w){ return "https://images.unsplash.com/photo-"+id+"?w="+(w||900)+"&q=80&auto=format&fit=crop"; };
+var U = function(id,w){ if(id.indexOf("http")===0) return id; return "https://images.unsplash.com/photo-"+id+"?w="+(w||900)+"&q=80&auto=format&fit=crop"; };
 var WA_NUMBER = "923228063906";
 var SIZES = ["S","M","L","XL"];
 
 var PRODUCTS = [
  {id:1,name:"Power-Patch Oversized Hoodie",color:"Charcoal",price:4990,cat:"hoodies",tag:"NEW DROP",front:"1556821840-3a63f95609a7",back:"1620799140408-edc6dcb6d633"},
- {id:2,name:"Retro Graphic Bomber Jacket",color:"Forest Green",price:6890,cat:"jackets",tag:"BESTSELLER",front:"1520975954732-35dd22299614",back:"1591047139829-d91aecb6caea"},
- {id:3,name:"Street Sticker-Print Fleece Hoodie",color:"Off-White",price:4790,cat:"hoodies",tag:"",front:"1554568218-0f1715e72254",back:"1620799139507-2a76f79a2f4d"},
- {id:4,name:"Varsity Chenille Emblem Jacket",color:"Black/Cream",price:7490,cat:"jackets",tag:"NEW DROP",front:"1529139574466-a303027c1d8b",back:"1554412933-514a83d2f3c8"},
+ {id:2,name:"Retro Graphic Bomber Jacket",color:"Forest Green",price:6890,cat:"jackets",tag:"BESTSELLER",front:"https://stuarttrevor.com/cdn/shop/files/2_382fc361-05b4-4a1a-8627-47a1b744175f.jpg?v=1746113052&width=1506",back:"https://cambio.itembox.cloud/product/813/000000081326/000000081326-04.jpg?size=org&t=20250516161930"},
+ {id:3,name:"Street Sticker-Print Fleece Hoodie",color:"Off-White",price:4790,cat:"hoodies",tag:"",front:"https://boutique-streetwear.com/cdn/shop/files/HOODIE-OVERSIZE-CREAM_1600x.jpg?v=1693673930",back:"https://img.joomcdn.net/0cc034c6dc9573457126f503903cebb87c6430b8_original.jpeg"},
+ {id:4,name:"Varsity Chenille Emblem Jacket",color:"Black/Cream",price:7490,cat:"jackets",tag:"NEW DROP",front:"https://image.msscdn.net/thumbnails/images/prd_img/20221107/2925407/detail_2925407_3_big.jpg?w=1200",back:"https://wholesale.shakawear.com/cdn/shop/files/varisty_jacket_black_002_3ee73591-8817-4e63-9e0e-cc7a01a39fcf.jpg?v=1769106388&width=960"},
  {id:5,name:"Pop-Art Back-Print Zip Hoodie",color:"Washed Grey",price:5290,cat:"hoodies",tag:"ONLY 3 LEFT",front:"1503342217505-b0a15ec3261c",back:"1556821840-3a63f95609a7"},
  {id:6,name:"Colorblock Puffer Street Jacket",color:"Cobalt/Black",price:7990,cat:"jackets",tag:"",front:"1539109136881-3be0616acf4b",back:"1531891437562-4301cf35b7e4"},
  {id:7,name:"Heavyweight Acid-Wash Graphic Hoodie",color:"Mocha",price:5190,cat:"hoodies",tag:"BESTSELLER",front:"1515886657613-9f3515b0c78f",back:"1583743814966-8936f5b7be1a"},
  {id:8,name:"Cropped Y2K Patch Denim-Fleece Jacket",color:"Denim",price:6490,cat:"jackets",tag:"NEW DROP",front:"1611312449408-fcece27cdbb7",back:"1591047139829-d91aecb6caea"}
 ];
+/* Heritage / Desi Drop — Rastah-style Pakistani heritage streetwear (own photos, own prices) */
+var HERITAGE = [
+ {id:9,name:"Patchwork Block-Print Denim Jacket",color:"Light Wash Denim",price:6990,cat:"jackets",tag:"NEW DROP",front:"1551537482-f2075a1d41f2",back:"1543076447-215ad9ba6923"},
+ {id:10,name:"Ajrak Archive Bomber Jacket",color:"Red / Teal Block Print",price:7490,cat:"jackets",tag:"BESTSELLER",front:"https://91threads.com/cdn/shop/files/265A7222.jpg?v=1772869661&width=533",back:"https://91threads.com/cdn/shop/files/265A7224.jpg?v=1772869661&width=533"},
+ {id:11,name:"Sherpa Collar Patchwork Bomber Jacket",color:"Tan Sherpa",price:7290,cat:"jackets",tag:"",front:"1608063615781-e2ef8c73d114",back:"1544022613-e87ca75a784a"},
+ {id:12,name:"Block-Print Khaddar Jacket",color:"Rose / Paisley",price:5990,cat:"jackets",tag:"ONLY 3 LEFT",front:"1485462537746-965f33f7f6a7",back:"1523398002811-999ca8dec234"}
+];
+var ALL_PRODUCTS = PRODUCTS.concat(HERITAGE);
 var HERO = [
- {img:"1515886657613-9f3515b0c78f",title:"Sunset Court Oversized Hoodie",price:5490,tag:"NEW DROP",pid:7},
- {img:"1529139574466-a303027c1d8b",title:"Retro Graphic Bomber Jacket",price:6890,tag:"BESTSELLER",pid:2},
- {img:"1520975954732-35dd22299614",title:"Street Moto Bomber Jacket",price:7490,tag:"NEW DROP",pid:2},
- {img:"1539109136881-3be0616acf4b",title:"Colorblock Street Coat",price:7990,tag:"",pid:6},
- {img:"1556821840-3a63f95609a7",title:"Heavyweight Acid-Wash Graphic Hoodie",price:5190,tag:"ONLY 3 LEFT",pid:7}
+ {img:"1515886657613-9f3515b0c78f",title:"Heavyweight Acid-Wash Graphic Hoodie",price:5190,tag:"BESTSELLER",pid:7},
+ {img:"https://image.msscdn.net/thumbnails/images/prd_img/20221107/2925407/detail_2925407_3_big.jpg?w=1200",title:"Varsity Chenille Emblem Jacket",price:7490,tag:"NEW DROP",pid:4},
+ {img:"https://stuarttrevor.com/cdn/shop/files/2_382fc361-05b4-4a1a-8627-47a1b744175f.jpg?v=1746113052&width=1506",title:"Retro Graphic Bomber Jacket",price:6890,tag:"BESTSELLER",pid:2},
+ {img:"1539109136881-3be0616acf4b",title:"Colorblock Puffer Street Jacket",price:7990,tag:"",pid:6},
+ {img:"1556821840-3a63f95609a7",title:"Power-Patch Oversized Hoodie",price:4990,tag:"NEW DROP",pid:1}
 ];
 var RAIL = [
- {img:"1591047139829-d91aecb6caea",name:"Retro Graphic Bomber Jacket",price:6890,tag:"NEW DROP",pid:2},
+ {img:"https://stuarttrevor.com/cdn/shop/files/2_382fc361-05b4-4a1a-8627-47a1b744175f.jpg?v=1746113052&width=1506",name:"Retro Graphic Bomber Jacket",price:6890,tag:"NEW DROP",pid:2},
  {img:"1611312449408-fcece27cdbb7",name:"Cropped Y2K Patch Denim-Fleece Jacket",price:6490,tag:"BESTSELLER",pid:8},
- {img:"1583743814966-8936f5b7be1a",name:"Power-Patch Oversized Hoodie",price:4890,tag:"",pid:1},
- {img:"1620799140408-edc6dcb6d633",name:"Street Sticker-Print Fleece Hoodie",price:4990,tag:"",pid:3},
- {img:"1556821840-3a63f95609a7",name:"Heavyweight Acid-Wash Graphic Hoodie",price:5190,tag:"ONLY 3 LEFT",pid:7},
- {img:"1520975954732-35dd22299614",name:"Varsity Chenille Emblem Jacket",price:7490,tag:"NEW DROP",pid:4}
+ {img:"1556821840-3a63f95609a7",name:"Power-Patch Oversized Hoodie",price:4990,tag:"",pid:1},
+ {img:"https://boutique-streetwear.com/cdn/shop/files/HOODIE-OVERSIZE-CREAM_1600x.jpg?v=1693673930",name:"Street Sticker-Print Fleece Hoodie",price:4790,tag:"",pid:3},
+ {img:"1515886657613-9f3515b0c78f",name:"Heavyweight Acid-Wash Graphic Hoodie",price:5190,tag:"ONLY 3 LEFT",pid:7},
+ {img:"https://image.msscdn.net/thumbnails/images/prd_img/20221107/2925407/detail_2925407_3_big.jpg?w=1200",name:"Varsity Chenille Emblem Jacket",price:7490,tag:"NEW DROP",pid:4}
 ];
 var LOOKS = [
- {label:"LOOK 01",img:"1529139574466-a303027c1d8b",title:"Retro Street — Red Graphic + Black Bomber",note:"Bomber layered over a sticker-print fleece. Statement street fit.",items:[2,3]},
- {label:"LOOK 02",img:"1515886657613-9f3515b0c78f",title:"Sunset Court — Acid-Wash Hoodie Fit",note:"Heavyweight acid-wash hoodie with the oversized patch fit.",items:[7,1]},
- {label:"LOOK 03",img:"1520975954732-35dd22299614",title:"Night Rider — Moto Bomber Fit",note:"Moto bomber + colorblock puffer. Built for after-dark streets.",items:[2,6]}
+ {label:"LOOK 01",img:"https://stuarttrevor.com/cdn/shop/files/2_382fc361-05b4-4a1a-8627-47a1b744175f.jpg?v=1746113052&width=1506",title:"Retro Street — Green Bomber + Cream Fleece",note:"Green bomber layered open over the cream sticker-print fleece. Statement street fit.",items:[2,3]},
+ {label:"LOOK 02",img:"1515886657613-9f3515b0c78f",title:"Acid-Wash Layered Fit — Hoodie + Power-Patch",note:"Heavyweight acid-wash hoodie under the oversized power-patch fit.",items:[7,1]},
+ {label:"LOOK 03",img:"1539109136881-3be0616acf4b",title:"Night Rider — Bomber + Puffer Fit",note:"Green bomber + colorblock puffer. Built for after-dark streets.",items:[2,6]}
 ];
 
 /* ---------- Helpers ---------- */
 function $(s){ return document.querySelector(s); }
 function fmt(n){ return "Rs. " + n.toLocaleString("en-US"); }
-function prod(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function prod(id){ for(var i=0;i<ALL_PRODUCTS.length;i++) if(ALL_PRODUCTS[i].id===id) return ALL_PRODUCTS[i]; return null; }
 var toastTimer=null;
 function toast(msg){
   var t=$("#toast"); t.textContent=msg; t.classList.add("show");
@@ -605,10 +653,7 @@ goRail(0);
 var grid=$("#grid");
 var chosenSize={}; /* pid -> size */
 var currentFilter="all";
-function renderGrid(){
-  grid.innerHTML="";
-  PRODUCTS.forEach(function(p){
-    if(currentFilter!=="all"&&p.cat!==currentFilter) return;
+function buildCard(p){
     var card=document.createElement("article");
     card.className="card"; card.id="product-"+p.id;
     card.dataset.cat=p.cat;
@@ -634,14 +679,29 @@ function renderGrid(){
     card.querySelector(".add-btn").addEventListener("click",function(){
       addToBag(p.id,chosenSize[p.id]||"M",1); openDrawer();
     });
-    grid.appendChild(card);
+    return card;
+}
+function renderGrid(){
+  grid.innerHTML="";
+  PRODUCTS.forEach(function(p){
+    if(currentFilter!=="all"&&p.cat!==currentFilter) return;
+    grid.appendChild(buildCard(p));
   });
 }
+function renderHeritage(){
+  var hg=document.getElementById("heritageGrid");
+  if(!hg) return;
+  hg.innerHTML="";
+  HERITAGE.forEach(function(p){ hg.appendChild(buildCard(p)); });
+}
 renderGrid();
+renderHeritage();
 function setFilter(f){
   currentFilter=f;
   document.querySelectorAll("#filters .chip").forEach(function(c){ c.classList.toggle("on",c.dataset.filter===f); });
   document.querySelectorAll("nav.main a").forEach(function(a){ a.classList.toggle("active",a.dataset.filter===f); });
+  var hg=document.getElementById("heritage");
+  if(hg) hg.style.display=(f==="hoodies")?"none":"";
   renderGrid();
 }
 document.querySelectorAll("#filters .chip").forEach(function(c){
@@ -669,6 +729,8 @@ function goLook(i){
   thumbsEl.querySelectorAll("button").forEach(function(b,k){ b.classList.toggle("on",k===i); });
   $("#lookImg").src=U(l.img,1000);
   $("#lookImg").alt=l.title;
+  var flatProd=prod(l.items[1]);
+  if(flatProd) $("#lookFlat").src=U(flatProd.back,600);
   $("#lookTitle").textContent=l.title;
   $("#lookNote").textContent=l.note;
   var html="", total=0;
@@ -784,7 +846,7 @@ $("#searchClose").addEventListener("click",closeSearch);
 $("#searchInput").addEventListener("input",function(e){ renderSearch(e.target.value); });
 function renderSearch(q){
   q=(q||"").toLowerCase().trim();
-  var res=PRODUCTS.filter(function(p){ return !q||(p.name+" "+p.color+" "+p.cat).toLowerCase().indexOf(q)>-1; });
+  var res=ALL_PRODUCTS.filter(function(p){ return !q||(p.name+" "+p.color+" "+p.cat).toLowerCase().indexOf(q)>-1; });
   var el=$("#searchResults");
   if(res.length===0){ el.innerHTML='<p style="padding:14px 0;color:#6f6f6c">No matches for "'+q+'". Try "hoodie" or "jacket".</p>'; return; }
   el.innerHTML="";
