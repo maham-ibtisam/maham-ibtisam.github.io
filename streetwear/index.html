@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>NOVA STREET — Gen Z Streetwear | Hoodies, Varsity &amp; Puffer Jackets</title>
-<meta name="description" content="NOVA STREET — high-fashion Gen Z streetwear. Oversized graphic hoodies, varsity jackets & Y2K streetwear. Prices in PKR. Order via WhatsApp.">
-<meta property="og:title" content="NOVA STREET — Gen Z Streetwear">
-<meta property="og:description" content="Oversized graphic hoodies, patch varsity jackets & Y2K streetwear. Prices in PKR. Shop now.">
+<title>ZENQ — Gen Z Streetwear | Swap Denim Jackets, Hoodies &amp; Varsity Jackets</title>
+<meta name="description" content="ZENQ — high-fashion Gen Z streetwear. Oversized graphic hoodies, swap denim jackets, varsity jackets & Y2K streetwear. Prices in PKR. Order via WhatsApp.">
+<meta property="og:title" content="ZENQ — Gen Z Streetwear">
+<meta property="og:description" content="Oversized graphic hoodies, swap denim jackets, patch varsity jackets & Y2K streetwear. Prices in PKR. Shop now.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=80&auto=format&fit=crop">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,8 @@ nav.main a:hover,nav.main a.active{border-color:#111}
 .icon-btn svg{width:20px;height:20px}
 .pkr-badge{font-size:11px;font-weight:800;letter-spacing:.08em;border:1.5px solid #111;border-radius:999px;padding:5px 9px}
 @media(max-width:480px){.pkr-badge{display:none}}
+.ig-btn{display:flex}
+@media(max-width:480px){.ig-btn{display:none}}
 .bag-btn{position:relative;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.1em}
 .bag-count{position:absolute;top:-2px;right:-6px;min-width:18px;height:18px;border-radius:999px;background:#111;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .burger{display:flex}
@@ -107,9 +109,11 @@ nav.main a:hover,nav.main a.active{border-color:#111}
 .rail-tag.hot{background:#c81e1e}
 .rail-item h3{font-size:14px;margin-top:10px;letter-spacing:.03em}
 .rail-item .pr{font-weight:800;font-size:14px;margin-top:2px}
-.rail-info{text-align:center;margin-top:14px}
+.rail-info{text-align:center;margin-top:16px;background:#fff;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .rail-info .name{font-family:'Oswald',sans-serif;font-size:22px;text-transform:uppercase}
-.rail-info .pr{font-weight:800;font-size:16px;margin:2px 0 12px}
+.rail-info .pr{font-weight:800;font-size:16px;margin:2px 0 6px}
+.rail-info .sizes{justify-content:center}
+.rail-info .btn{margin-top:6px}
 
 /* Product grid */
 .filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
@@ -139,6 +143,29 @@ nav.main a:hover,nav.main a.active{border-color:#111}
 /* The Desi Drop — heritage street */
 .heritage{background:#EDEAE2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 0 34px;margin-top:34px}
 .heritage-kicker{font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#8a6d3b;margin-bottom:6px}
+
+/* Swap denim jackets — switch up your style */
+.swap{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 0 34px;margin-top:34px}
+.swap-kicker{font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#c81e1e;margin-bottom:6px}
+.swap-feature{display:grid;gap:18px;margin-bottom:22px}
+@media(min-width:900px){.swap-feature{grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}}
+.swap-stage{position:relative}
+.swap-stage .ph{aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.swap-stage .ph img{width:100%;height:100%;object-fit:cover}
+.swap-panel{position:absolute;right:12px;bottom:12px;width:38%;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.28);aspect-ratio:3/4;object-fit:cover;background:#fff}
+.swap-panel-tag{position:absolute;left:12px;bottom:12px;background:#111;color:#fff;font-size:10px;font-weight:800;letter-spacing:.12em;padding:6px 10px;text-transform:uppercase}
+.swap-side{background:var(--bg);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column}
+.swap-side h3{font-size:24px}
+.swap-side .swap-note{color:var(--muted);font-size:13px;margin:6px 0 14px}
+.swatches{display:flex;gap:10px;margin-bottom:14px}
+.swatches button{flex:1;border:2px solid transparent;padding:0;text-align:left;background:#fff}
+.swatches button.on{border-color:#111}
+.swatches img{width:100%;aspect-ratio:1;object-fit:cover}
+.swatches span{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;padding:6px 2px 8px;text-align:center;text-transform:uppercase}
+.swap-panel-name{font-family:'Oswald',sans-serif;font-size:20px;text-transform:uppercase}
+.swap-panel-price{font-weight:800;font-size:15px;margin:4px 0 12px}
+.swap-side .btn{margin-top:6px}
+.swap-extra{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7}
 
 /* Shop the Look */
 .look-grid{display:grid;gap:18px}
@@ -239,7 +266,7 @@ footer a:hover{color:#fff}
 </head>
 <body>
 
-<div class="announce">Free delivery across Pakistan on orders over <span>Rs. 10,000</span> &nbsp;•&nbsp; New Drop SS'26 live now</div>
+<div class="announce">Drop 001 — Coming Soon &nbsp;•&nbsp; Free delivery across Pakistan on orders over <span>Rs. 10,000</span></div>
 
 <header class="site">
   <div class="header-in">
@@ -253,8 +280,11 @@ footer a:hover{color:#fff}
       <a href="#heritage">Desi Drop</a>
       <a href="#lookbook">Lookbook</a>
     </nav>
-    <a class="brand" href="#">Nova Street</a>
+    <a class="brand" href="#">Zenq</a>
     <div class="hdr-right">
+      <a class="icon-btn ig-btn" href="https://www.instagram.com/zenq.__/" target="_blank" rel="noopener" aria-label="ZENQ on Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
       <button class="icon-btn" id="searchBtn" aria-label="Search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       </button>
@@ -270,13 +300,14 @@ footer a:hover{color:#fff}
     <a href="#shop" data-filter="hoodies">Hoodies</a>
     <a href="#shop" data-filter="jackets">Jackets</a>
     <a href="#heritage">Desi Drop</a>
+    <a href="#swap">Swap Jackets</a>
     <a href="#lookbook">Lookbook</a>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-  <p class="hero-kicker">New Drop — SS'26 Lookbook</p>
+  <p class="hero-kicker">Drop 001 — Coming Soon</p>
   <h1 class="hero-title">Wear The Streets</h1>
   <p class="hero-sub">Oversized graphic hoodies, patch varsity jackets &amp; Y2K streetwear — shot on real models, priced in PKR.</p>
   <div class="carousel">
@@ -301,9 +332,10 @@ footer a:hover{color:#fff}
     </div>
     <div class="rod"></div>
     <div class="rail-track" id="railTrack"></div>
-    <div class="rail-info">
+    <div class="rail-info" id="railDetails">
       <div class="name" id="railName">—</div>
       <div class="pr" id="railPrice">—</div>
+      <div class="sizes" id="railSizes"></div>
       <button class="btn" id="railAddBtn">Add To Bag — Size M</button>
     </div>
   </div>
@@ -331,11 +363,43 @@ footer a:hover{color:#fff}
       <div>
         <p class="heritage-kicker">The Desi Drop — Heritage Street</p>
         <h2>Rooted. Reworked. Street.</h2>
-        <p>Pakistani heritage streetwear — patchwork block-print denim, Ajrak bombers, sherpa collars &amp; khaddar. Same NOVA STREET prices, same easy exchange.</p>
+        <p>Pakistani heritage streetwear — patchwork block-print denim, Ajrak bombers, sherpa collars &amp; khaddar. Same ZENQ prices, same easy exchange.</p>
       </div>
       <span class="range">Rs. 5,990 – Rs. 7,490</span>
     </div>
     <div class="grid" id="heritageGrid"></div>
+  </div>
+</section>
+
+<!-- SWAP DENIM JACKETS — SWITCH UP YOUR STYLE -->
+<section class="swap" id="swap">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="swap-kicker">Switch Up Your Style</p>
+        <h2>One Jacket, Every Mood.</h2>
+        <p>ZENQ swap denim jackets — one jacket, three zip-off back panels. Swap the panel, switch the mood. The artwork shown is the art print for that panel.</p>
+      </div>
+      <span class="range">Rs. 6,990 – Rs. 7,490</span>
+    </div>
+    <div class="swap-feature">
+      <div class="swap-stage">
+        <div class="ph"><img id="swapJacketImg" src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="ZENQ swap denim jacket"></div>
+        <img class="swap-panel" id="swapPanelImg" src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pop Art Face Panel — back panel artwork">
+        <span class="swap-panel-tag" id="swapPanelTag">Pop Art Face Panel</span>
+      </div>
+      <div class="swap-side">
+        <h3>Try The Swap</h3>
+        <p class="swap-note">Tap a panel below — the back artwork on the jacket switches instantly. Every jacket ships with one panel fitted; collect the rest.</p>
+        <div class="swatches" id="swapSwatches"></div>
+        <div class="swap-panel-name" id="swapPanelName">Pop Art Face Panel</div>
+        <div class="swap-panel-price" id="swapPanelPrice">Extra panel — Rs. 1,490</div>
+        <button class="btn" id="swapAddPanelBtn">Add Panel — Rs. 1,490</button>
+        <button class="btn ghost" id="swapAddJacketBtn" style="margin-top:10px">Add This Jacket — Rs. 7,490</button>
+        <p class="swap-extra">Swap the panel, switch the mood — extra art panels Rs. 1,490 each.<br>Zip-off back panel • Heavyweight denim • S / M / L / XL</p>
+      </div>
+    </div>
+    <div class="grid" id="swapGrid"></div>
   </div>
 </section>
 
@@ -395,8 +459,12 @@ footer a:hover{color:#fff}
 <footer>
   <div class="foot-in">
     <div>
-      <h4>Nova Street</h4>
+      <h4>Zenq</h4>
       <p style="font-size:13px;margin-top:8px;max-width:340px">Gen Z streetwear — oversized hoodies, varsity &amp; puffer jackets. Designed in Pakistan, worn everywhere.</p>
+      <a href="https://www.instagram.com/zenq.__/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;color:#fff">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        Follow @zenq.__ on Instagram
+      </a>
     </div>
     <div>
       <h4 style="font-size:15px">Shop</h4>
@@ -404,6 +472,7 @@ footer a:hover{color:#fff}
       <a href="#shop" data-filter="hoodies">Hoodies</a>
       <a href="#shop" data-filter="jackets">Jackets</a>
       <a href="#heritage">Desi Drop — Heritage Street</a>
+      <a href="#swap">Swap Denim Jackets</a>
       <a href="#lookbook">Lookbook</a>
     </div>
     <div>
@@ -413,7 +482,7 @@ footer a:hover{color:#fff}
       <a href="#shop">Size Guide — S / M / L / XL</a>
     </div>
   </div>
-  <div class="foot-bottom">© 2026 Nova Street — All prices in PKR</div>
+  <div class="foot-bottom">© 2026 Zenq — All prices in PKR</div>
 </footer>
 
 <!-- SEARCH -->
@@ -469,7 +538,21 @@ var HERITAGE = [
  {id:11,name:"Sherpa Collar Patchwork Bomber Jacket",color:"Tan Sherpa",price:7290,cat:"jackets",tag:"",front:"1608063615781-e2ef8c73d114",back:"1544022613-e87ca75a784a"},
  {id:12,name:"Block-Print Khaddar Jacket",color:"Rose / Paisley",price:5990,cat:"jackets",tag:"ONLY 3 LEFT",front:"1485462537746-965f33f7f6a7",back:"1523398002811-999ca8dec234"}
 ];
-var ALL_PRODUCTS = PRODUCTS.concat(HERITAGE);
+/* Swap denim jackets — one jacket, three zip-off back panels (own photos, own prices) */
+var SWAP = [
+ {id:13,name:"ZENQ Swap Denim Jacket — Pop Art Face Panel",color:"Light Wash Denim",price:7490,cat:"jackets",tag:"NEW DROP",front:"1516257984-b1b4d707412e",back:"1547891654-e66ed7ebb968"},
+ {id:14,name:"ZENQ Swap Denim Jacket — Comic Panel",color:"Light Wash Denim",price:7490,cat:"jackets",tag:"BESTSELLER",front:"1551537482-f2075a1d41f2",back:"1531913764164-f85c52e6e654"},
+ {id:15,name:"ZENQ Swap Denim Jacket — Mono Ink Art Panel",color:"Mid Wash Denim",price:6990,cat:"jackets",tag:"",front:"1543076447-215ad9ba6923",back:"https://elarteurbano.com/wp-content/uploads/2025/06/inktober-dia18-MOON-ilustracion-artista-urbano-5-.jpg"}
+];
+/* Extra art panels — add-ons for the swap jackets (not shown as grid products) */
+var PANELS = [
+ {id:16,name:"Extra Art Panel — Pop Art Face",color:"Art Panel",price:1490,cat:"panels",tag:"",front:"1547891654-e66ed7ebb968",back:"1547891654-e66ed7ebb968",panel:true},
+ {id:17,name:"Extra Art Panel — Comic",color:"Art Panel",price:1490,cat:"panels",tag:"",front:"1531913764164-f85c52e6e654",back:"1531913764164-f85c52e6e654",panel:true},
+ {id:18,name:"Extra Art Panel — Mono Ink Art",color:"Art Panel",price:1490,cat:"panels",tag:"",front:"https://elarteurbano.com/wp-content/uploads/2025/06/inktober-dia18-MOON-ilustracion-artista-urbano-5-.jpg",back:"https://elarteurbano.com/wp-content/uploads/2025/06/inktober-dia18-MOON-ilustracion-artista-urbano-5-.jpg",panel:true}
+];
+var SWAP_PANEL_NAMES = ["Pop Art Face Panel","Comic Panel","Mono Ink Art Panel"];
+var SWAP_PANEL_SHORT = ["Pop Art","Comic","Mono Ink"];
+var ALL_PRODUCTS = PRODUCTS.concat(HERITAGE, SWAP, PANELS);
 var HERO = [
  {img:"1515886657613-9f3515b0c78f",title:"Heavyweight Acid-Wash Graphic Hoodie",price:5190,tag:"BESTSELLER",pid:7},
  {img:"https://image.msscdn.net/thumbnails/images/prd_img/20221107/2925407/detail_2925407_3_big.jpg?w=1200",title:"Varsity Chenille Emblem Jacket",price:7490,tag:"NEW DROP",pid:4},
@@ -527,7 +610,7 @@ function removeItem(pid,size){
   saveCart(); renderCart();
 }
 function waLink(){
-  var lines=["Hello NOVA STREET! I would like to order:"];
+  var lines=["Hello ZENQ! I would like to order:"];
   cart.forEach(function(c){
     var p=prod(c.pid); if(!p) return;
     lines.push("• "+p.name+" ("+p.color+") — Size "+c.size+" × "+c.qty+" — "+fmt(p.price*c.qty));
@@ -614,7 +697,7 @@ addDrag(heroTrack);
 goHero(0,false);
 
 /* ---------- Clothing rail ---------- */
-var railTrack=$("#railTrack"), railIdx=0;
+var railTrack=$("#railTrack"), railIdx=0, railSize="M";
 RAIL.forEach(function(r,i){
   var d=document.createElement("div");
   d.className="rail-item"+(i===0?" active":"");
@@ -622,7 +705,22 @@ RAIL.forEach(function(r,i){
     (r.tag?'<span class="rail-tag'+(r.tag==="ONLY 3 LEFT"?" hot":"")+'">'+r.tag+'</span>':"")+'</div>'+
     '<h3>'+r.name+'</h3><div class="pr">'+fmt(r.price)+'</div>';
   d.addEventListener("click",function(){ goRail(i); });
+  d.addEventListener("mouseenter",function(){ goRail(i); });
   railTrack.appendChild(d);
+});
+/* Rail details bar — size pills for the focused garment */
+var railSizesEl=$("#railSizes");
+SIZES.forEach(function(s){
+  var b=document.createElement("button");
+  b.className="size"+(s==="M"?" on":"");
+  b.textContent=s;
+  b.setAttribute("aria-label","Rail size "+s);
+  b.addEventListener("click",function(){
+    railSize=s;
+    railSizesEl.querySelectorAll(".size").forEach(function(x){ x.classList.toggle("on",x===b); });
+    $("#railAddBtn").textContent="Add To Bag — Size "+railSize;
+  });
+  railSizesEl.appendChild(b);
 });
 function goRail(i){
   railIdx=Math.max(0,Math.min(RAIL.length-1,i));
@@ -631,9 +729,10 @@ function goRail(i){
   var r=RAIL[railIdx];
   $("#railName").textContent=r.name;
   $("#railPrice").textContent=fmt(r.price);
+  $("#railAddBtn").textContent="Add To Bag — Size "+railSize;
   centerSlide(items[railIdx],railTrack);
 }
-$("#railAddBtn").addEventListener("click",function(){ addToBag(RAIL[railIdx].pid,"M",1); openDrawer(); });
+$("#railAddBtn").addEventListener("click",function(){ addToBag(RAIL[railIdx].pid,railSize,1); openDrawer(); });
 var railScrollT=null;
 railTrack.addEventListener("scroll",function(){
   clearTimeout(railScrollT);
@@ -694,14 +793,48 @@ function renderHeritage(){
   hg.innerHTML="";
   HERITAGE.forEach(function(p){ hg.appendChild(buildCard(p)); });
 }
+function renderSwap(){
+  var sg=document.getElementById("swapGrid");
+  if(!sg) return;
+  sg.innerHTML="";
+  SWAP.forEach(function(p){ sg.appendChild(buildCard(p)); });
+}
 renderGrid();
 renderHeritage();
+renderSwap();
+
+/* ---------- Swap panel switcher ---------- */
+var swapIdx=0;
+var swapSw=$("#swapSwatches");
+SWAP.forEach(function(p,i){
+  var b=document.createElement("button");
+  if(i===0) b.className="on";
+  b.innerHTML='<img src="'+U(PANELS[i].front,300)+'" alt="'+SWAP_PANEL_NAMES[i]+' artwork" loading="lazy"><span>'+SWAP_PANEL_SHORT[i]+'</span>';
+  b.addEventListener("click",function(){ goSwap(i); });
+  swapSw.appendChild(b);
+});
+function goSwap(i){
+  swapIdx=Math.max(0,Math.min(SWAP.length-1,i));
+  var p=SWAP[swapIdx], panel=PANELS[swapIdx];
+  swapSw.querySelectorAll("button").forEach(function(b,k){ b.classList.toggle("on",k===swapIdx); });
+  $("#swapPanelImg").src=U(panel.front,700);
+  $("#swapPanelImg").alt=SWAP_PANEL_NAMES[swapIdx]+" — back panel artwork";
+  $("#swapPanelTag").textContent=SWAP_PANEL_NAMES[swapIdx];
+  $("#swapPanelName").textContent=SWAP_PANEL_NAMES[swapIdx];
+  $("#swapPanelPrice").textContent="Extra panel — Rs. 1,490";
+  $("#swapAddJacketBtn").textContent="Add This Jacket — "+fmt(p.price);
+}
+$("#swapAddPanelBtn").addEventListener("click",function(){ addToBag(PANELS[swapIdx].id,"One Size",1); openDrawer(); });
+$("#swapAddJacketBtn").addEventListener("click",function(){ addToBag(SWAP[swapIdx].id,chosenSize[SWAP[swapIdx].id]||"M",1); openDrawer(); });
+goSwap(0);
 function setFilter(f){
   currentFilter=f;
   document.querySelectorAll("#filters .chip").forEach(function(c){ c.classList.toggle("on",c.dataset.filter===f); });
   document.querySelectorAll("nav.main a").forEach(function(a){ a.classList.toggle("active",a.dataset.filter===f); });
   var hg=document.getElementById("heritage");
   if(hg) hg.style.display=(f==="hoodies")?"none":"";
+  var sw=document.getElementById("swap");
+  if(sw) sw.style.display=(f==="hoodies")?"none":"";
   renderGrid();
 }
 document.querySelectorAll("#filters .chip").forEach(function(c){
@@ -747,7 +880,7 @@ $("#addLookBtn").addEventListener("click",function(){
   openDrawer();
 });
 $("#lookWaBtn").addEventListener("click",function(){
-  var l=LOOKS[lookIdx], total=0, lines=["Hello NOVA STREET! I would like to order "+l.label+" — "+l.title+":"];
+  var l=LOOKS[lookIdx], total=0, lines=["Hello ZENQ! I would like to order "+l.label+" — "+l.title+":"];
   l.items.forEach(function(pid){ var p=prod(pid); total+=p.price; lines.push("• "+p.name+" ("+p.color+") — Size M — "+fmt(p.price)); });
   lines.push("Full Look Total: "+fmt(total));
   lines.push("Name: ");
@@ -821,8 +954,8 @@ function renderCheckout(){
   $("#placeOrderBtn").addEventListener("click",function(){
     var name=$("#coName").value.trim(), phone=$("#coPhone").value.trim(), addr=$("#coAddr").value.trim();
     if(!name||!phone||!addr){ toast("Please fill name, phone and address"); return; }
-    var orderNo="NS-"+Math.floor(1000+Math.random()*9000);
-    var lines=["Hello NOVA STREET! New order "+orderNo+":"];
+    var orderNo="ZQ-"+Math.floor(1000+Math.random()*9000);
+    var lines=["Hello ZENQ! New order "+orderNo+":"];
     cart.forEach(function(c){ var p=prod(c.pid); if(p) lines.push("• "+p.name+" ("+p.color+") — Size "+c.size+" × "+c.qty+" — "+fmt(p.price*c.qty)); });
     lines.push("Total: "+fmt(sub+del)+" (Cash on Delivery)");
     lines.push("Name: "+name); lines.push("Phone: "+phone); lines.push("Address: "+addr);
@@ -846,7 +979,7 @@ $("#searchClose").addEventListener("click",closeSearch);
 $("#searchInput").addEventListener("input",function(e){ renderSearch(e.target.value); });
 function renderSearch(q){
   q=(q||"").toLowerCase().trim();
-  var res=ALL_PRODUCTS.filter(function(p){ return !q||(p.name+" "+p.color+" "+p.cat).toLowerCase().indexOf(q)>-1; });
+  var res=ALL_PRODUCTS.filter(function(p){ return !p.panel&&(!q||(p.name+" "+p.color+" "+p.cat).toLowerCase().indexOf(q)>-1); });
   var el=$("#searchResults");
   if(res.length===0){ el.innerHTML='<p style="padding:14px 0;color:#6f6f6c">No matches for "'+q+'". Try "hoodie" or "jacket".</p>'; return; }
   el.innerHTML="";
