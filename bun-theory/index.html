@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUN THEORY — Burger, Steak &amp; Fries | Lahore</title>
+<meta name="description" content="BUN THEORY — Burger, Steak & Fries in Lahore, Pakistan. Order burgers, mains, loaded fries and thick shakes on WhatsApp.">
+<style>
+:root{--bg:#14100c;--bg2:#1e1712;--card:#241c14;--line:#3a2d1e;--text:#fff8ec;--muted:#c9b8a3;--yellow:#ffc531;--orange:#ff7a1a;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit}
+img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:50;background:rgba(20,16,12,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px;line-height:1}
+.logo span{color:var(--yellow)}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:600;margin-top:2px}
+.hdr-links{display:flex;align-items:center;gap:10px}
+.ig-link{font-size:13px;font-weight:700;color:var(--yellow);text-decoration:none;border:1px solid var(--yellow);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.cart-btn{position:relative;background:var(--yellow);color:#1a1206;border:0;border-radius:999px;font-weight:800;font-size:14px;padding:9px 16px;cursor:pointer}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--orange);color:#fff;border-radius:50%;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;padding:0 5px}
+.hero{position:relative;overflow:hidden}
+.hero img{width:100%;height:340px;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.15) 0%,rgba(20,16,12,.55) 55%,var(--bg) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px 18px 20px}
+.hero h1{font-size:52px;font-weight:900;line-height:.95;letter-spacing:1px;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--yellow)}
+.hero p{font-size:17px;color:#ffe9b0;margin-top:8px;font-weight:600}
+.hero .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.hero-cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
+.btn-yellow{background:var(--yellow);color:#1a1206}
+.btn-outline{background:transparent;color:var(--text);border:2px solid var(--yellow)}
+.btn-wa{background:var(--green);color:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 90px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.pill.active{background:var(--yellow);color:#1a1206;border-color:var(--yellow)}
+.section-title{font-size:24px;font-weight:900;margin:22px 0 4px}
+.section-title span{color:var(--yellow)}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.hero h1{font-size:42px}.hero img{height:300px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:150px;object-fit:cover}
+.card-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-size:16px;line-height:1.25}
+.card-body p{font-size:13px;color:var(--muted);flex:1}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.price{font-weight:900;font-size:17px;color:var(--yellow)}
+.add-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.add-btn:active{transform:scale(.96)}
+.badge{align-self:flex-start;background:var(--yellow);color:#1a1206;font-size:11px;font-weight:900;letter-spacing:1px;border-radius:999px;padding:4px 9px}
+.deal-card{border:2px solid var(--yellow)}
+.how{margin-top:28px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.how h2{font-size:19px;margin-bottom:10px}
+.how ol{padding-left:20px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+footer{border-top:1px solid var(--line);padding:26px 18px 110px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--yellow);font-weight:700;text-decoration:none}
+footer .big{font-size:26px;font-weight:900;color:var(--text);letter-spacing:1px}
+footer .big span{color:var(--yellow)}
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#1b140e;z-index:100;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.5)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:19px}
+.close-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.drawer-body{flex:1;overflow-y:auto;padding:16px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.cart-item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.cart-item img{width:58px;height:58px;object-fit:cover;border-radius:9px;flex:0 0 58px}
+.ci-info{flex:1;min-width:0}
+.ci-info b{font-size:14px;display:block}
+.ci-info span{font-size:13px;color:var(--yellow);font-weight:800}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:16px;font-weight:800;cursor:pointer}
+.qty b{min-width:18px;text-align:center}
+.subtotal-row{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:12px 0 4px;border-top:1px solid var(--line);margin-top:6px}
+.note{font-size:13px;color:var(--muted);margin-bottom:14px}
+form.checkout label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+form.checkout input,form.checkout textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:15px;font-family:inherit}
+.pay{display:flex;gap:10px}
+.pay label{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:flex-start;margin:0}
+.pay input{width:auto;margin-top:2px}
+.card-note{background:#2a2113;border:1px solid var(--yellow);border-radius:10px;padding:10px 12px;font-size:13px;color:#ffe9b0;margin-top:10px}
+.place-btn{width:100%;background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:16px}
+.send-warn{background:#3a1503;border:1px solid var(--orange);color:#ffd9b0;border-radius:10px;padding:11px 12px;font-size:13px;margin-top:12px;display:none}
+.send-warn.show{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--yellow);color:#1a1206;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;z-index:200;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.wa-float{position:fixed;left:16px;bottom:18px;z-index:80;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45);text-decoration:none}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BUN <span>THEORY</span><small>BURGER &middot; STEAK &middot; FRIES</small></div>
+  <div class="hdr-links">
+    <a class="ig-link" href="https://www.instagram.com/buntheory.2028" target="_blank" rel="noopener">Follow @buntheory.2028</a>
+    <button class="cart-btn" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80&auto=format&fit=crop" alt="BUN THEORY signature smash burger">
+  <div class="hero-overlay">
+    <h1>BUN<br><span>THEORY</span></h1>
+    <p>Built Different &mdash; Smash Burgers &bull; Fries &bull; Shakes</p>
+    <p class="sub">Lahore, Pakistan &middot; Digital-first cloud kitchen &middot; Order on WhatsApp</p>
+    <div class="hero-cta">
+      <a class="btn btn-yellow" href="#menu">Order Now</a>
+      <a class="btn btn-outline" href="#deals">View Deals</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="menu">
+  <div class="filters" id="filters">
+    <button class="pill active" data-filter="all" onclick="setFilter('all',this)">All</button>
+    <button class="pill" data-filter="deals" onclick="setFilter('deals',this)">Deals</button>
+    <button class="pill" data-filter="burgers" onclick="setFilter('burgers',this)">Burgers</button>
+    <button class="pill" data-filter="mains" onclick="setFilter('mains',this)">Mains</button>
+    <button class="pill" data-filter="fries" onclick="setFilter('fries',this)">Fries &amp; Snacks</button>
+    <button class="pill" data-filter="shakes" onclick="setFilter('shakes',this)">Shakes &amp; Drinks</button>
+  </div>
+
+  <div id="deals">
+    <h2 class="section-title">Today&rsquo;s <span>Deals</span></h2>
+    <p class="section-sub">Best-value combos &mdash; burger, fries, drink &amp; shake, all in one box.</p>
+    <div class="grid" id="dealGrid"></div>
+  </div>
+
+  <h2 class="section-title">The <span>Menu</span></h2>
+  <p class="section-sub">Tap Add to Cart &mdash; your order is saved on this device, even if you reload the page.</p>
+  <div class="grid" id="menuGrid"></div>
+
+  <div class="how">
+    <h2>How ordering works</h2>
+    <ol>
+      <li>Add burgers, mains, fries and shakes to your cart.</li>
+      <li>Open the cart, fill in your name, phone and delivery address.</li>
+      <li>Choose Cash on Delivery or Card, then tap Place Order on WhatsApp.</li>
+      <li>WhatsApp will open with your order ready &mdash; press <b>SEND</b> in WhatsApp or the order will not reach the kitchen.</li>
+    </ol>
+  </div>
+</div>
+
+<footer>
+  <div class="big">BUN <span>THEORY</span></div>
+  <p>Built Different &mdash; Smash Burgers &bull; Fries &bull; Shakes | Lahore, Pakistan</p>
+  <p style="margin-top:10px">Instagram: <a href="https://www.instagram.com/buntheory.2028" target="_blank" rel="noopener">Follow @buntheory.2028</a></p>
+  <p style="margin-top:6px">WhatsApp orders: <a href="https://wa.me/923228063906" target="_blank" rel="noopener">0322 8063906</a></p>
+  <p style="margin-top:10px;font-size:12px">Digital-first cloud kitchen &middot; Delivery charges confirmed on WhatsApp</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923228063906?text=Hi%20BUN%20THEORY!%20I%20want%20to%20order." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.5c-2 0-4-.6-5.7-1.6l-.4-.2-4.6 1.2 1.2-4.5-.3-.4C5.2 20.4 4.7 18.6 4.7 16.7 4.7 10.6 9.7 5.6 15.9 5.6S27 10.6 27 16.7 22.2 27.5 16 27.5zm6.3-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-.3-.2-1.5-.5-2.8-1.7-1-1-1.7-2.1-1.9-2.5-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1.1-2.5-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Your cart">
+  <div class="drawer-head"><h2>Your Cart</h2><button class="close-btn" onclick="closeCart()" aria-label="Close cart">&times;</button></div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <div id="cartFooter" style="display:none">
+      <div class="subtotal-row"><span>Subtotal</span><span id="subtotal">Rs 0</span></div>
+      <p class="note">Delivery charges confirmed on WhatsApp. Nothing is charged on this website.</p>
+      <form class="checkout" onsubmit="placeOrder(event)">
+        <label for="custName">Your name</label>
+        <input id="custName" type="text" placeholder="e.g. Maham" required>
+        <label for="custPhone">Phone number</label>
+        <input id="custPhone" type="tel" placeholder="03xx xxxxxxx" required>
+        <label for="custAddress">Delivery address</label>
+        <textarea id="custAddress" rows="2" placeholder="House / street / area, Lahore" required></textarea>
+        <label>Payment method</label>
+        <div class="pay">
+          <label><input type="radio" name="pay" value="Cash on Delivery (COD)" checked> COD<br><span style="font-weight:400;font-size:12px;color:var(--muted)">Cash on Delivery</span></label>
+          <label><input type="radio" name="pay" value="Card"> Card<br><span style="font-weight:400;font-size:12px;color:var(--muted)">Pay by card</span></label>
+        </div>
+        <div class="card-note">Card &mdash; payment link shared on WhatsApp after you place the order. Nothing is charged on this website.</div>
+        <button class="place-btn" type="submit">Place Order on WhatsApp</button>
+      </form>
+      <div class="send-warn" id="sendWarn">WhatsApp opened with your order. Please press <b>SEND</b> in WhatsApp &mdash; if you don&rsquo;t press SEND, the order will not reach the kitchen.</div>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var WA_NUMBER = "923228063906";
+var U = function(id){ return "https://images.unsplash.com/photo-" + id + "?w=800&q=80&auto=format&fit=crop"; };
+
+var DEALS = [
+  {id:"deal-smash-combo", cat:"deals", name:"Classic Smash Combo", price:1450, desc:"Classic Smash Burger + Loaded Fries + Soft Drink", img:U("1550547660-d9450f859349"), badge:"BEST VALUE"},
+  {id:"deal-crispy-box", cat:"deals", name:"Crispy Bites Box", price:1150, desc:"Chicken Fingers + Loaded Fries + Soft Drink", img:U("1562967914-608f82629710"), badge:"BEST VALUE"},
+  {id:"deal-mains-combo", cat:"deals", name:"Mains Combo", price:1550, desc:"Alfredo Pasta or Club Sandwich + Loaded Fries + Thick Shake", img:U("1621996346565-e3dbc646d9a9"), badge:"BEST VALUE"},
+  {id:"deal-steak-shake", cat:"deals", name:"Steak & Shake Special", price:1700, desc:"Grilled Chicken Steak + Thick Shake", img:U("1598103442097-8b74394b95c6"), badge:"BEST VALUE"}
+];
+
+var MENU = [
+  {id:"classic-smash", cat:"burgers", name:"Classic Smash", price:950, desc:"Patty, cheese, lettuce, tomato, bun sauce", img:U("1550547660-d9450f859349")},
+  {id:"bacon-theory", cat:"burgers", name:"Bac-On Theory", price:1150, desc:"Smashed beef, crispy bacon, aged cheddar, special sauce", img:U("1571091718767-18b5b1457add")},
+  {id:"chicken-steak", cat:"mains", name:"Chicken Steak", price:1250, desc:"Grilled chicken steak", img:U("1598103442097-8b74394b95c6")},
+  {id:"alfredo", cat:"mains", name:"Alfredo Pasta", price:1050, desc:"Creamy fettuccine, parmesan, chicken", img:U("1621996346565-e3dbc646d9a9")},
+  {id:"club-sandwich", cat:"mains", name:"Club Sandwich", price:850, desc:"Layered chicken, egg, lettuce, mayo", img:U("1521305916504-4a1121188589")},
+  {id:"chicken-strips", cat:"mains", name:"Chicken Strips", price:650, desc:"Hand-battered crispy strips, honey mustard", img:U("1569058242253-92a9c755a0ec")},
+  {id:"hotshots", cat:"mains", name:"Hotshots", price:550, desc:"Spicy chicken bites, blue cheese dip", img:U("1546069901-ba9599a7e63c")},
+  {id:"chicken-fingers", cat:"mains", name:"Chicken Fingers", price:650, desc:"Crispy chicken fingers", img:U("1562967914-608f82629710")},
+  {id:"loaded-fries", cat:"fries", name:"Loaded Fries", price:650, desc:"Crispy fries, melted cheese sauce, bacon", img:U("1573080496219-bb080dd4f877")},
+  {id:"thick-shake", cat:"shakes", name:"Thick Shakes", price:550, desc:"Premium, hand-spun milkshake", img:U("1572490122747-3968b75cc699")},
+  {id:"soft-drink", cat:"shakes", name:"Soft Drinks", price:150, desc:"Chilled soft drinks", img:U("1554866585-cd94860890b7")}
+];
+
+var ALL = DEALS.concat(MENU);
+var currentFilter = "all";
+var cart = {};
+try { cart = JSON.parse(localStorage.getItem("buntheory_cart_v1") || "{}") || {}; } catch(e){ cart = {}; }
+
+function fmt(n){ return "Rs " + n.toLocaleString("en-PK"); }
+function saveCart(){ try { localStorage.setItem("buntheory_cart_v1", JSON.stringify(cart)); } catch(e){} updateBadge(); }
+function cartCount(){ var c=0; for (var k in cart) c += cart[k]; return c; }
+function cartTotal(){ var t=0; for (var k in cart){ var it = findItem(k); if (it) t += it.price * cart[k]; } return t; }
+function findItem(id){ for (var i=0;i<ALL.length;i++) if (ALL[i].id===id) return ALL[i]; return null; }
+function updateBadge(){ document.getElementById("cartCount").textContent = cartCount(); }
+
+function cardHTML(it){
+  var badge = it.badge ? '<span class="badge">' + it.badge + '</span>' : '';
+  return '<article class="card' + (it.badge ? ' deal-card' : '') + '">' +
+    '<img src="' + it.img + '" alt="' + it.name + '" loading="lazy">' +
+    '<div class="card-body">' + badge + '<h3>' + it.name + '</h3><p>' + it.desc + '</p>' +
+    '<div class="price-row"><span class="price">' + fmt(it.price) + '</span>' +
+    '<button class="add-btn" onclick="addToCart(\'' + it.id + '\')">+ Add to Cart</button></div></div></article>';
+}
+
+function render(){
+  var dealsEl = document.getElementById("deals");
+  var menuEl = document.getElementById("menuGrid");
+  var dealEl = document.getElementById("dealGrid");
+  if (currentFilter === "all") {
+    dealsEl.style.display = "";
+    dealEl.innerHTML = DEALS.map(cardHTML).join("");
+    menuEl.innerHTML = MENU.map(cardHTML).join("");
+  } else if (currentFilter === "deals") {
+    dealsEl.style.display = "";
+    dealEl.innerHTML = DEALS.map(cardHTML).join("");
+    menuEl.innerHTML = "";
+  } else {
+    dealsEl.style.display = "none";
+    menuEl.innerHTML = MENU.filter(function(m){ return m.cat === currentFilter; }).map(cardHTML).join("");
+  }
+}
+
+function setFilter(f, btn){
+  currentFilter = f;
+  var pills = document.querySelectorAll(".pill");
+  for (var i=0;i<pills.length;i++) pills[i].classList.remove("active");
+  if (btn) btn.classList.add("active");
+  render();
+}
+
+function showToast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  saveCart(); renderCart();
+  var it = findItem(id);
+  showToast((it ? it.name : "Item") + " added to cart");
+}
+function changeQty(id, d){
+  cart[id] = (cart[id] || 0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  saveCart(); renderCart();
+}
+function renderCart(){
+  var box = document.getElementById("cartItems");
+  var foot = document.getElementById("cartFooter");
+  var keys = Object.keys(cart);
+  if (!keys.length) {
+    box.innerHTML = '<p class="empty">Your cart is empty.<br>Add a burger, a deal or a shake to get started.</p>';
+    foot.style.display = "none";
+    document.getElementById("sendWarn").classList.remove("show");
+    return;
+  }
+  var html = "";
+  keys.forEach(function(id){
+    var it = findItem(id); if (!it) return;
+    html += '<div class="cart-item"><img src="' + it.img + '" alt="' + it.name + '">' +
+      '<div class="ci-info"><b>' + it.name + '</b><span>' + fmt(it.price) + ' each</span></div>' +
+      '<div class="qty"><button onclick="changeQty(\'' + id + '\',-1)" aria-label="Decrease">−</button><b>' + cart[id] + '</b>' +
+      '<button onclick="changeQty(\'' + id + '\',1)" aria-label="Increase">+</button></div></div>';
+  });
+  box.innerHTML = html;
+  foot.style.display = "";
+  document.getElementById("subtotal").textContent = fmt(cartTotal());
+}
+function openCart(){ renderCart(); document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("open"); }
+function closeCart(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("open"); }
+
+function placeOrder(e){
+  e.preventDefault();
+  var keys = Object.keys(cart);
+  if (!keys.length) { showToast("Your cart is empty"); return; }
+  var name = document.getElementById("custName").value.trim();
+  var phone = document.getElementById("custPhone").value.trim();
+  var address = document.getElementById("custAddress").value.trim();
+  if (!name || !phone || !address) { showToast("Please fill name, phone and address"); return; }
+  var pay = "Cash on Delivery (COD)";
+  var radios = document.getElementsByName("pay");
+  for (var i=0;i<radios.length;i++) if (radios[i].checked) pay = radios[i].value;
+  var orderNo = "BT-" + String(Math.floor(1000 + Math.random()*9000));
+  var lines = [];
+  lines.push("Hi BUN THEORY! New order " + orderNo);
+  lines.push("");
+  keys.forEach(function(id){
+    var it = findItem(id); if (!it) return;
+    lines.push("\u2022 " + it.name + " x" + cart[id] + " \u2014 " + fmt(it.price * cart[id]));
+  });
+  lines.push("");
+  lines.push("Subtotal: " + fmt(cartTotal()));
+  lines.push("Payment: " + pay);
+  lines.push("Name: " + name);
+  lines.push("Phone: " + phone);
+  lines.push("Delivery address: " + address);
+  if (pay === "Card") lines.push("Note: please share the card payment link on WhatsApp.");
+  var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+  document.getElementById("sendWarn").classList.add("show");
+  cart = {}; saveCart(); renderCart();
+}
+
+render();
+updateBadge();
+renderCart();
+</script>
+</body>
+</html>
